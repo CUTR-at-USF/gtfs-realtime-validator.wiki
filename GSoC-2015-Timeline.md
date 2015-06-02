@@ -1,5 +1,3 @@
-This page will detail what was done as part of the Google Summer of Code 2015. 
-
 # Detailed Timeline 
 
 #### April 27- May 13 (Community Bonding Period) :
