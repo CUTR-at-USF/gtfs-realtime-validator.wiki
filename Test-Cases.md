@@ -1,0 +1,128 @@
+###REQUIRES looking at a single entity
+
+_Timestamps should be populated for all elements (warning)_
+
+_All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC) (failure)_
+
+_All units and ranges for all fields such as speed, latitude/longitude, bearing, etc. should be validated._
+
+Negative Test Case - Feed with timestamp in a non-unix format
+Expected outcome - return an error object with the itteration, error count and with the correct error id
+
+Positive Test Case - Correctly formated GTFS-RT Feed
+Expected outcome - empty error object returned
+
+####ONLY Requires checking specific type of entities 
+
+_vehicle_id should be populated in trip_update (warning)_
+
+Negative Test Case - Trip Update feed with the vehicle_id missing 
+
+Expected outcome - Return an error object with the itteration, error count and with the correct error id
+
+
+Positive Test Case - Correctly formated GTFS-RT Feed
+
+Expected outcome - empty error object returned
+***
+
+###REQUIRES going through all entitites in the feed
+
+_stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message. (failure)_
+
+Negative Test Case - stop_time_update in incorrect order 
+
+Expected outcome - Return an error object with the itteration, error count and with the correct error id
+
+
+Positive Test Case - Correctly formated GTFS-RT Feed
+
+Expected outcome - empty error object returned
+***
+
+###REQUIRES checking if two entity types exist and if so match the corrosponding values in the entities 
+
+_If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds (warning)._
+
+Negative Test Case 1 - non matching vehicle positions and trip updates feeds
+ 
+Expected outcome - Return an error object with the itteration, error count and with the correct error id
+
+
+Positive Test Case 1 - Correctly formated GTFS-RT Feed VehiclePosition
+
+Expected outcome - empty error object returned
+
+
+Positive Test Case 2 - Correctly formated GTFS-RT Feed TripUpdate
+
+Expected outcome - empty error object returned
+
+
+Positive Test Case 3 - Correctly formated GTFS-RT Feed TripUpdate and VehiclePosition
+
+Expected outcome - empty error object returned
+***
+
+###REQUIRES checking values in an GTFS and a GTFS-rt feed
+_All trip_ids provided in the GTFS-rt feed must appear in the GTFS data (failure)_
+
+_All route_ids provided in the GTFS-rt feed must appear in the GTFS data (failure)_
+
+Negative Test Case - GTFS feed without the trip_ids on the Gtfs-rt feed
+
+Expected outcome - Return an error object with the itteration, error count and with the correct error id
+	   	   ID of the GTFS feed and the RT feed
+
+
+Positive Test Case - Correctly formated GTFS-RT Feed
+
+Expected outcome - empty error object returned
+
+
+####REQUIRES checking values in an entity and if condition is met match with a GTFS feed
+
+_If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints) (failure)_
+
+Negative Test Case - GTFS-Rt feed with only delay in stop_time_event without a corrosponding GTFS arival_time/departure_time entries 
+
+Expected outcome - Return an error object with the itteration, error count and with the correct error id
+	   	   ID of the GTFS feed and the RT feed
+
+
+Positive Test Case 1 - Correctly formated GTFS-RT Feed with only delay in stop_time_event
+		     And corrosponding GTFS-Realtime Feed
+
+Expected outcome - empty error object returned
+
+
+Positive Test Case 2 - Correctly formated GTFS-RT Feed with only times in stop_time_event
+		     Without corrosponding GTFS-Realtime Feed
+
+Expected outcome - empty error object returned
+
+
+####REQUIRES checking GTFS feeds field(s) IF a condition in the GTFS feed is met
+
+_Frequency-based trip_updates must contain trip_id and start_time (failure)_
+
+Negative Test Case 1 - GTFS feed with frequancy trip_update without trip_id
+
+Expected outcome - return an error object for the feed at the given itteration with the count of entities voilating the rule
+
+
+Negative Test Case 2 - GTFS feed with frequancy trip_update without start_time
+
+Expected outcome - return an error object for the feed at the given itteration with the count of entities voilating the rule
+
+
+Positive Test Case 1- GTFS feed with frequancy based trip
+		      And an RT feed with valid trip_update with trip_id 
+Expected outcome - empty error object returned
+	   	   ID of the GTFS feed and the RT feed
+
+Positive Test Case 2- GTFS feed with non-frequancy based trip
+		      And an RT feed without trip_update with trip_id
+
+Expected outcome - empty error object returned
+	   	   ID of the GTFS feed and the RT feed
