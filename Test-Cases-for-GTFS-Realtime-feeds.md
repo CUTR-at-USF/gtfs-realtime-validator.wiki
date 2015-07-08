@@ -19,6 +19,7 @@ This page lists the rules that are to be tested in the GTFS-Realtime Validator.
 |[e004](#e004)|All route_ids provided in the GTFS-rt feed must appear in the GTFS data|
 |[e005](#e005)|If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints)|
 |[e006](#e006)|Frequency-based trip_updates must contain trip_id and start_time|
+|[e007](#e007)|If more than more trip_update has the same vehicle_id, then all trips must belong to the same block, and the arrival predictions for each trip must match the sequential order for the trips in the block.  For example, if we have trip_ids 1, 2, and 3 that all belong to the same block, and the vehicle trips trip 1, then trip 2, and then trip 3, the arrival predictions should increase chronologically for trips 1, 2, and 3.  For example, trip 3 predictions shouldn't be earlier than trip 2 predictions.|
 
 ***
 
