@@ -1,16 +1,57 @@
-###REQUIRES looking at a single entity
+#Introduction
 
+This page lists the rules that are to be tested in the GTFS-Realtime Validator.
+These rules are listed with the following information 
+* **Error/Warning ID**
+* **Description**
+* **Test Cases**
+ * ***Input(s) provided***
+ * ***Expected Output***
+ * ***Error format(optional)***
+
+The rules have been categorized according to the feeds that need to be checked in order to to identify the problem. They are as follows, 
+
+1. Warning/Error can be identified by observing a single entity
+ 1. Only need to observe a single type of entity
+2. Warning/Error can be identified by going through all the entities in a feed instance
+3. Warning/Error can be identified by matching entities in two feeds
+4. Warning/Error can be identified by observing a GTFS-Realtime Feed and the associated GTFS Feed
+ 1. If a condition in the GTFS-Realtime Feed is met compare values with associated GTFS file
+ 2. If a condition in the GTFS Feed is met compare values with associated GTFS-Realtime feed
+
+###Table of Warnings/Errors 
+| Error/Warning ID | Error/Warning Description |
+|------------------|---------------------------|
+|[W001](#W001)             |                           |
+|                  |                           |
+
+###Warning/Error can be identified by observing a single entity
+
+<a name="W001">
+####W001
+**Error/Warning ID:**  
+W001
+
+**Description:**  
 _Timestamps should be populated for all elements (warning)_
+
+**Test Cases**  
+
+_1. Negative Test Case: _  
+***Input(s) provided***  
+Feed with timestamp in a non-unix format  
+***Expected Output***  
+Return an error object with the itteration, error count and with the correct error id  
+***Error format(optional)***  
+`{id:W001, }`
+
+Positive Test Case - Correctly formated GTFS-RT Feed
+Expected outcome - empty error object returned
+
 
 _All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC) (failure)_
 
 _All units and ranges for all fields such as speed, latitude/longitude, bearing, etc. should be validated._
-
-Negative Test Case - Feed with timestamp in a non-unix format
-Expected outcome - return an error object with the itteration, error count and with the correct error id
-
-Positive Test Case - Correctly formated GTFS-RT Feed
-Expected outcome - empty error object returned
 
 ####ONLY Requires checking specific type of entities 
 
