@@ -1,13 +1,26 @@
 #Introduction
 
 This page lists the rules that are to be tested in the GTFS-Realtime Validator.
-These rules are listed with the following information 
-* **Error/Warning ID**
-* **Description**
-* **Test Cases**
- * ***Input(s) provided***
- * ***Expected Output***
- * ***Error format(optional)***
+
+###Table of Warnings
+| Warning ID  | Warning Description       |
+|-------------|---------------------------|
+|[w001](#w001)|Timestamps should be populated for all elements|
+|[w002](#w002)|vehicle_id should be populated in trip_update|
+|[w003](#w003)|If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds|
+|[w004](#w004)||
+
+###Table of Errors
+| Error ID    | Error Description         |
+|-------------|---------------------------|
+|[e001](#e001)|All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC)|
+|[e002](#e002)|stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message.|
+|[e003](#e003)|All trip_ids provided in the GTFS-rt feed must appear in the GTFS data|
+|[e004](#e004)|All route_ids provided in the GTFS-rt feed must appear in the GTFS data|
+|[e005](#e005)|If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints)|
+|[e006](#e006)|Frequency-based trip_updates must contain trip_id and start_time|
+
+***
 
 The rules have been categorized according to the feeds that need to be checked in order to to identify the problem. They are as follows, 
 
@@ -19,35 +32,39 @@ The rules have been categorized according to the feeds that need to be checked i
  1. If a condition in the GTFS-Realtime Feed is met compare values with associated GTFS file
  2. If a condition in the GTFS Feed is met compare values with associated GTFS-Realtime feed
 
-###Table of Warnings/Errors 
-| Error/Warning ID | Error/Warning Description |
-|------------------|---------------------------|
-|[W001](#W001)             |                           |
-|                  |                           |
+These rules are listed with the following information 
+* **Error/Warning ID**
+* **Description**
+* **Test Cases**
+ * ***Input(s) provided***
+ * ***Expected Output***
+ * ***Error format(optional)***
+
+***
 
 ###Warning/Error can be identified by observing a single entity
 
-<a name="W001">
-####W001
-**Error/Warning ID:**  
-W001
+<a name="w001">
+####ID: w001
 
 **Description:**  
-_Timestamps should be populated for all elements (warning)_
+Timestamps should be populated for all elements (warning)
 
 **Test Cases**  
 
-_1. Negative Test Case: _  
+1. Negative Test Case 
 ***Input(s) provided***  
-Feed with timestamp in a non-unix format  
+Feed with time stamp in a non-unix format  
 ***Expected Output***  
-Return an error object with the itteration, error count and with the correct error id  
-***Error format(optional)***  
-`{id:W001, }`
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:W001, count:xx, entities{id1, id2, id3, id4 ...}}`
 
-Positive Test Case - Correctly formated GTFS-RT Feed
-Expected outcome - empty error object returned
-
+2. Positive Test Case  
+***Input(s) provided***  
+GTFS-RT Feed with time-stamps on all entities  
+***Expected Output***  
+Empty error object returned  
 
 _All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC) (failure)_
 
