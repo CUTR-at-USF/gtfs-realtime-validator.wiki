@@ -13,3 +13,4 @@ Welcome to the gtfs-realtime-validator wiki!
 
 <a name="sequence"/>
 ### Sequence Diagram
+![GTFS-Realtime Validator sequence diagram](http://imgur.com/1YgAf8E)
