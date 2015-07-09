@@ -45,7 +45,7 @@ These rules are listed with the following information
 
 ###Warning/Error can be identified by observing a single entity
 
-<a name="w001">
+<a name="w001"/>
 ####ID: w001
 
 **Description:**  
