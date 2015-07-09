@@ -49,17 +49,17 @@ These rules are listed with the following information
 ####ID: w001
 
 **Description:**  
-Timestamps should be populated for all elements (warning)
+Timestamps should be populated for all elements
 
-**Test Cases**  
+**Test Cases**
 
-1. Negative Test Case 
+1. Negative Test Case  
 ***Input(s) provided***  
-Feed with time stamp in a non-unix format  
+GTFS-Realtime feed without timestamps  
 ***Expected Output***  
 Return an error object with the iteration, error count and with the correct error id  
 ***Error format***  
-`{id:W001, count:xx, entities{id1, id2, id3, id4 ...}}`
+`{id:w001, feedId}`
 
 2. Positive Test Case  
 ***Input(s) provided***  
@@ -67,121 +67,254 @@ GTFS-RT Feed with time-stamps on all entities
 ***Expected Output***  
 Empty error object returned  
 
-_All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC) (failure)_
+<a name="e001"/>
+####ID: e001
+
+**Description:**  
+All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC)
+
+**Test Cases**
+
+1. Negative Test Case  
+***Input(s) provided***  
+Feed with time stamp in a non-unix format  
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
+
+2. Positive Test Case  
+***Input(s) provided***  
+GTFS-RT Feed with time-stamps with unix-format  
+***Expected Output***  
+Empty error object returned  
 
 _All units and ranges for all fields such as speed, latitude/longitude, bearing, etc. should be validated._
 
-####ONLY Requires checking specific type of entities 
+####ONLY Requires checking entities of a specific type
+<a name="w002"/>
+####ID: w002
 
-_vehicle_id should be populated in trip_update (warning)_
+**Description:**  
+`vehicle_id` should be populated in `trip_update`
 
-Negative Test Case - Trip Update feed with the vehicle_id missing 
+**Test Cases**
 
-Expected outcome - Return an error object with the itteration, error count and with the correct error id
+1. Negative Test Case  
+***Input(s) provided***  
+`Trip_Update` Feed without `vehicle_id`  
+***Expected Output***  
+Return an error object with the iteration, error count and with the error id  
+***Error format***  
+`{id:w002, count:xx, entities{id1, id2, id3, id4 ...}}`
 
+2. Positive Test Case  
+***Input(s) provided***  
+`Trip_Update` GTFS-RT Feed with `vehicle_id` fields populated  
+***Expected Output***  
+Empty error object returned  
 
-Positive Test Case - Correctly formated GTFS-RT Feed
-
-Expected outcome - empty error object returned
 ***
 
 ###REQUIRES going through all entitites in the feed
 
-_stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message. (failure)_
+<a name="e002"/>
+####ID: e002
 
-Negative Test Case - stop_time_update in incorrect order 
+**Description:**  
+stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message. 
 
-Expected outcome - Return an error object with the itteration, error count and with the correct error id
+**Test Cases**
 
+1. Negative Test Case  
+***Input(s) provided***  
+`TripUpdate` feed with `stop_time_update` in non-ascending order  
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
 
-Positive Test Case - Correctly formated GTFS-RT Feed
+2. Positive Test Case  
+***Input(s) provided***  
+`TripUpdate` feed with `stop_time_update` in ascending order 
+***Expected Output***  
+Empty error object returned  
 
-Expected outcome - empty error object returned
 ***
 
 ###REQUIRES checking if two entity types exist and if so match the corrosponding values in the entities 
 
-_If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds (warning)._
+<a name="e002"/>
+####ID: e002
 
-Negative Test Case 1 - non matching vehicle positions and trip updates feeds
- 
-Expected outcome - Return an error object with the itteration, error count and with the correct error id
+**Description:**  
+stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message. 
 
+**Test Cases**
 
-Positive Test Case 1 - Correctly formated GTFS-RT Feed VehiclePosition
+1. Negative Test Case  
+***Input(s) provided***  
+`TripUpdate` feed with `stop_time_update` in non-ascending order  
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
 
-Expected outcome - empty error object returned
+2. Positive Test Case  
+***Input(s) provided***  
+`TripUpdate` feed with `stop_time_update` in ascending order 
+***Expected Output***  
+Empty error object returned  
 
+<a name="w003"/>
+####ID: w003
 
-Positive Test Case 2 - Correctly formated GTFS-RT Feed TripUpdate
+**Description:**  
+If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds. 
 
-Expected outcome - empty error object returned
+**Test Cases**
 
+1. Negative Test Case  
+***Input(s) provided***  
+both `Vehicle_Position` and `Trip_Update` feeds provided. With non matching `VehicleDescriptior` and `TripDescriptor`  
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
 
-Positive Test Case 3 - Correctly formated GTFS-RT Feed TripUpdate and VehiclePosition
+2. Positive Test Case 1  
+***Input(s) provided***  
+Correctly formatted  `Vehicle_Position` feed without a `Trip_Update` feed provided.  
+***Expected Output***  
+Empty error object returned  
 
-Expected outcome - empty error object returned
+2. Positive Test Case 2  
+***Input(s) provided***  
+Correctly formatted  `Trip_Update` feed without a `Vehicle_Position` feed provided.  
+***Expected Output***  
+Empty error object returned  
+
+2. Positive Test Case 3  
+***Input(s) provided***  
+both `Vehicle_Position` and `Trip_Update` feeds provided. With matching `VehicleDescriptior` and `TripDescriptor`  
+***Expected Output***   
+Empty error object returned  
+
 ***
 
 ###REQUIRES checking values in an GTFS and a GTFS-rt feed
-_All trip_ids provided in the GTFS-rt feed must appear in the GTFS data (failure)_
 
-_All route_ids provided in the GTFS-rt feed must appear in the GTFS data (failure)_
+<a name="e003"/>
+####ID: e003
 
-Negative Test Case - GTFS feed without the trip_ids on the Gtfs-rt feed
+**Description:**  
+All trip_ids provided in the GTFS-rt feed must appear in the GTFS data
 
-Expected outcome - Return an error object with the itteration, error count and with the correct error id
-	   	   ID of the GTFS feed and the RT feed
+**Test Cases**
 
+1. Negative Test Case  
+***Input(s) provided***  
+`TripUpdate` feed with `trip_id` non existant in associated the GTFS feed
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
 
-Positive Test Case - Correctly formated GTFS-RT Feed
+2. Positive Test Case  
+***Input(s) provided***  
+`TripUpdate` feed with `trip_id` present in associated the GTFS feed
+***Expected Output***  
+Empty error object returned  
 
-Expected outcome - empty error object returned
+<a name="e004"/>
+####ID: e004
 
+**Description:**  
+All route_ids provided in the GTFS-rt feed must appear in the GTFS data 
+
+**Test Cases**
+
+1. Negative Test Case  
+***Input(s) provided***  
+GTFS feed without the trip_ids on the Gtfs-rt feed
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}, rt-id}`
+
+2. Positive Test Case  
+***Input(s) provided***  
+Correctly formated GTFS-RT Feed
+***Expected Output***  
+Empty error object returned  
+
+***
 
 ####REQUIRES checking values in an entity and if condition is met match with a GTFS feed
 
-_If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints) (failure)_
+<a name="e005"/>
+####ID: e005
 
-Negative Test Case - GTFS-Rt feed with only delay in stop_time_event without a corrosponding GTFS arival_time/departure_time entries 
+**Description:**  
+If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints)
 
-Expected outcome - Return an error object with the itteration, error count and with the correct error id
-	   	   ID of the GTFS feed and the RT feed
+**Test Cases**
 
+1. Negative Test Case  
+***Input(s) provided***  
+GTFS-Rt feed with only delay in stop_time_event without a corrosponding GTFS arival_time/departure_time entries
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}, rt-id}`
 
-Positive Test Case 1 - Correctly formated GTFS-RT Feed with only delay in stop_time_event
-		     And corrosponding GTFS-Realtime Feed
+2. Positive Test Case 1 
+***Input(s) provided***  
+Correctly formated GTFS-RT Feed with only delay in stop_time_event And corrosponding GTFS-Realtime Feed
+***Expected Output***  
+Empty error object returned
 
-Expected outcome - empty error object returned
-
-
-Positive Test Case 2 - Correctly formated GTFS-RT Feed with only times in stop_time_event
-		     Without corrosponding GTFS-Realtime Feed
-
-Expected outcome - empty error object returned
-
+3. Positive Test Case 2 
+***Input(s) provided***  
+Correctly formated GTFS-RT Feed with only times in stop_time_event Without corrosponding GTFS-Realtime Feed
+***Expected Output***  
+Empty error object returned
 
 ####REQUIRES checking GTFS feeds field(s) IF a condition in the GTFS feed is met
 
-_Frequency-based trip_updates must contain trip_id and start_time (failure)_
+<a name="e006"/>
+####ID: e006
 
-Negative Test Case 1 - GTFS feed with frequancy trip_update without trip_id
+**Description:**  
+Frequency-based `trip_updates` must contain `trip_id` and `start_time`
 
-Expected outcome - return an error object for the feed at the given itteration with the count of entities voilating the rule
+**Test Cases**
 
+1. Negative Test Case  
+***Input(s) provided***  
+GTFS feed with frequancy trip_update without trip_id
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}, rt-id}`
 
-Negative Test Case 2 - GTFS feed with frequancy trip_update without start_time
+2. Negative Test Case  
+***Input(s) provided***  
+GTFS feed with frequancy trip_update without start_time
+***Expected Output***  
+Return an error object with the iteration, error count and with the correct error id  
+***Error format***  
+`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}, rt-id}`
 
-Expected outcome - return an error object for the feed at the given itteration with the count of entities voilating the rule
+3. Positive Test Case  
+***Input(s) provided***  
+GTFS feed with frequancy based trip and an RT feed with valid trip_update with trip_id 
+***Expected Output***  
+Empty error object returned  
 
+4. Positive Test Case  
+***Input(s) provided***  
+GTFS feed with non-frequancy based trip and an RT feed without trip_update with trip_id
 
-Positive Test Case 1- GTFS feed with frequancy based trip
-		      And an RT feed with valid trip_update with trip_id 
-Expected outcome - empty error object returned
-	   	   ID of the GTFS feed and the RT feed
-
-Positive Test Case 2- GTFS feed with non-frequancy based trip
-		      And an RT feed without trip_update with trip_id
-
-Expected outcome - empty error object returned
-	   	   ID of the GTFS feed and the RT feed
+***Expected Output***  
+Empty error object returned
