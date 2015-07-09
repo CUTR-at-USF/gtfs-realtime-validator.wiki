@@ -2,6 +2,12 @@
 
 This page lists the rules that are to be tested in the GTFS-Realtime Validator.
 
+###Sources for the rules
+
+The initial set of rules for this project were taken from the [summer of code project ideas page](https://github.com/opentripplanner/OpenTripPlanner/wiki/2015-Google-Summer-of-Code-Ideas).  
+See the [GTFS-realtime mailing list ](https://groups.google.com/forum/#!topic/gtfs-realtime/GVZL77KvfXg) for an extensive discussion.
+Feel free to send any additional rules that should be added to the GTFS-RT mailing list. 
+
 ###Table of Warnings
 | Warning ID  | Warning Description       |
 |-------------|---------------------------|
