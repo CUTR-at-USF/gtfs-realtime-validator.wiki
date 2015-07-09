@@ -64,8 +64,15 @@ Timestamps should be populated for all elements
 GTFS-Realtime feed without timestamps  
 ***Expected Output***  
 Return an error object with the iteration, error count and with the correct error id  
-***Error format***  
-`{id:w001, feedId}`
+***Example:***  
+```javascript
+{ id:"w001",  
+  message:"Timestamps should be populated for all elements",  
+  feedId:"id",  
+  itterationId:10,  
+  elements:["$.FeedMessage.FeedHeader.timestamp"]  
+}
+```
 
 2. Positive Test Case  
 ***Input(s) provided***  
@@ -86,8 +93,15 @@ All timestamps must be in POSIX time (i.e., number of seconds since January 1st 
 Feed with time stamp in a non-unix format  
 ***Expected Output***  
 Return an error object with the iteration, error count and with the correct error id  
-***Error format***  
-`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
+***Example:***  
+```javascript
+{ id:"e001",  
+  message:"All timestamps must be in POSIX time",  
+  feedId:"id",  
+  itterationId:10,  
+  elements:["$.FeedMessage.FeedHeader.timestamp","$.FeedMessage.FeedEntity.TripUpdate.timestamp"]  
+}
+```
 
 2. Positive Test Case  
 ***Input(s) provided***  
@@ -137,8 +151,16 @@ stop_time_updates for a given trip_id must be sorted by increasing stop_sequence
 `TripUpdate` feed with `stop_time_update` in non-ascending order  
 ***Expected Output***  
 Return an error object with the iteration, error count and with the correct error id  
-***Error format***  
-`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}`
+***Example:***  
+```javascript
+{ id:"e002",  
+  message:"stop_time_updates for a given trip_id must be sorted by increasing stop_sequence",  
+  feedId:"id",  
+  itterationId:10,  
+  elements:["$.FeedMessage.FeedEntity.TripUpdate.stop_time_update[10]",
+"$.FeedMessage.FeedEntity.TripUpdate.stop_time_update[11]"]  
+}
+```
 
 2. Positive Test Case  
 ***Input(s) provided***  
@@ -224,7 +246,15 @@ All trip_ids provided in the GTFS-rt feed must appear in the GTFS data
 ***Expected Output***  
 Return an error object with the iteration, error count and with the correct error id  
 ***Error format***  
-`{id:e001, count:xx, entities{id1, id2, id3, id4 ...}}` 
+```javascript
+{ id:"e003",  
+  message:"All trip_ids provided in the GTFS-rt feed must appear in the GTFS data",  
+  feedId:"id",  
+  itterationId:10,  
+  elements:["$.FeedMessage.FeedEntity[x].TripUpdate.Trip.trip_id",
+"$.FeedMessage.FeedEntity[y].TripUpdate.Trip.trip_id"]  
+}
+```
 
 2. Positive Test Case  
 ***Input(s) provided***  
