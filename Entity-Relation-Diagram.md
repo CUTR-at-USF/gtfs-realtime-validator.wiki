@@ -3,8 +3,9 @@ _The following ER diagram is a tentative one. This is subject to change_
 
 ![ER-Diagram](http://i.imgur.com/ScDTZ6S.png)
 
+##Storing the errors and warnings
 
-The *GTFSFeedItteration* table would hold the iterations protocol buffer file in its `feedProtobuf` field. This can be used to recreate the entire feed at the given time. 
+The `GTFSFeedItteration` table would hold the iterations protocol buffer file in its `feedProtobuf` field. This can be used to recreate the entire feed at the given time. 
 
 Each iteration with errors or warnings has a `MessageLog` table. This table contains the iterationID, and an errorID. Looking at this table combined with the `Errors` table, we can determine the description for the given error. Also, if additional information such as a way to fix the error/warning needs to be added in the future, that details can be added to the `Error` table. 
 
