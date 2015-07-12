@@ -2,15 +2,26 @@ Welcome to the gtfs-realtime-validator wiki!
 
 ####Table of Contents
 [1. Introduction](#intro)  
-[2. Overview](#overview)  
+[2. Technical Overview](#overview)   
 [2.1.  Sequence Diagram](#sequence)
 
 <a name="intro"/>
-## Introduction
+##1. Introduction
+This application can be used to validate feeds of General Transit Feed Specification Real Time (GTFS-RT)feeds. 
+
+### 1.1 What is the GTFS-RT format
+From the [developer site for GTFS-RT](https://developers.google.com/transit/gtfs-realtime/),  
+"GTFS-realtime is a feed specification that allows public transportation agencies to provide realtime updates about their fleet to application developers. It is an extension to GTFS (General Transit Feed Specification), an open data format for public transportation schedules and associated geographic information. GTFS-realtime was designed around ease of implementation, good GTFS interoperability and a focus on passenger information."
+
+These feeds are now becoming an industrial standard for real-time transit data.  
+
+### 1.2 Need for a validator 
+GTFS and GTFS-realtime have become dominant formats for open data in the transit industry. While the GTFS format has a GTFS Feed Validator, no such open-source tool currently exists for GTFS-rt.
 
 <a name="overview"/>
-## Overview
+##2. Technical Overview
+This project would implement a tool that takes a GTFS and GTFS-rt feed as input, and examines the GTFS-rt feed to determine if it properly meets GTFS-rt best practices, both those explicitly listed in the spec and those based on the needs of consuming applications.
 
 <a name="sequence"/>
-### Sequence Diagram
+### 2.1 Sequence Diagram
 ![GTFS-Realtime Validator sequence diagram](http://i.imgur.com/1YgAf8E.png)
