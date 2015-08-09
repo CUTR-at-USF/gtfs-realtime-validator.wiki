@@ -20,7 +20,6 @@ _Week 1:_
 **3. Is there any blocking issue?**
 * I will have to figure out the best way to run a background task for the next weeks work
 
-***
 ###Week 2 (1st June - 7th June)
 
 **1) What do I have completed this week?**
