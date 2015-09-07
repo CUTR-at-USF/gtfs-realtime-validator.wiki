@@ -31,33 +31,57 @@ Response Code | Status
     <th>Description</th>
   </tr>
   <tr>
-    <td>data</td>
-    <td>path to data files to supply the data that will be passed into templates.</td>
+    <td>Title</td>
+    <td>Get all GTFS feeds in the database.</td>
   </tr>
   <tr>
-    <td>pre lang=javascript</td>
+    <td>URL</td>
+    <td>http://localhost:8080/api/gtfs</td>
+  </tr>
+  <tr>
+    <td>URL Params</td>
+    <td>*Required:*  
+`id=[integer]`  
+(example: id=12)  
+<br>
+
+*Optional:*  
+`id=[integer]`  
+(example: id=12) 
+    </td>
+  </tr>
+  <tr>
+    <td>Data Params</td>
     <td>
-        <pre lang="javascript">
-    { "u" : 
-        {   'email' : "string",
-            name : [string], 
-            current_password : [alphanumeric] 
-            password : [alphanumeric], 
-            password_confirmation : [alphanumeric] 
-        } 
-    }</pre>
+<pre lang="javascript">
+{ "u" : 
+    {   'email' : "string",
+        name : [string], 
+        current_password : [alphanumeric] 
+        password : [alphanumeric], 
+        password_confirmation : [alphanumeric] 
+    } 
+}</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>Response</td>
+    <td>
+    **Code:** 200  
+    <br>
+    **Content:**
+<pre lang="javascript">
+{ "u" : 
+    {   'email' : "string",
+        name : [string], 
+        current_password : [alphanumeric] 
+        password : [alphanumeric], 
+        password_confirmation : [alphanumeric] 
+    } 
+}</pre>
     </td>
   </tr>
 </table>
-
-Component     | Description
-------------- | --------------
-Title         | Get all GTFS feeds in the database
-URL           | Error caused by the client. (ex - Invalid parameters)
-URL Params           | Server side error. In which the server is aware of the error
-Data Params           |
-Success Response           | What should the status code be on success and is there any returned data? This is useful when people need to to know what their callbacks should expect!
-Error Response           | Most endpoints will have many ways they can fail. From unauthorized access, to wrongful parameters etc. All of those should be listed here. It might seem repetitive, but it helps prevent assumptions from being made where they shouldn't be. Example: Code: 401 UNAUTHORIZED Content: { error : "Log in" }
 
 ####`POST` 
 ####`PUT` 
