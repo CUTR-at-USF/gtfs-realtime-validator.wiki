@@ -1,8 +1,30 @@
 # Introduction
 
-The web client of the gtfs-realtime-validator runs using a series of calls to an REST API. The calls are made to the endpoint at `localhost:8080/api/`. 
+The web client of the gtfs-realtime-validator uses a web service. A series of calls to an REST API made to start and monitor the feeds. 
 
-## Order of restful calls for basic operations
+## HTTP Request
+All calls are made to the endpoint at `localhost:8080/api/`.
+
+## Response
+Responses will be in the JSON format. 
+The response would differ from the resource that is being accessed. This can be viwed in detail in the [Rest-API](#rest-api)
+
+## Errors
+The API uses standard HTTP error codes to present errors. 
+
+Response Code | Status
+------------- | --------------
+2xx           | These codes indicate success. The body section if present is the object returned by the request. The body will contain the associated json data for the request
+4xx           | Error caused by the client. (ex - Invalid parameters)
+5xx           | Server side error. In which the server is aware of the error
+
+## <a name="rest-api"></a>REST API
+###/gtfs
+####`GET /gtfs` 
+
+###/gtfs-rt
+
+## Quick Start: Basic RESTful calls
 
 In order to monitor a feed the following methods must be invocated in order 
 1. POST /gtfs 
