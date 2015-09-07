@@ -19,18 +19,7 @@ Response Code | Status
 ------------- | --------------
 2xx           | These codes indicate success. The body section if present is the object returned by the request. The body will contain the associated json data for the request
 4xx           | Error caused by the client. (ex - Invalid parameters)
-5xx           | Server side error. In which the server is aware of the error
-
-```javascript
-    { u : 
-        {   email : [string], 
-            name : [string], 
-            current_password : [alphanumeric] 
-            password : [alphanumeric], 
-            password_confirmation : [alphanumeric] 
-        } 
-    }
-```   
+5xx           | Server side error. In which the server is aware of the error 
 
 ## <a name="rest-api"></a>REST API
 ###/gtfs
@@ -49,30 +38,14 @@ Response Code | Status
     <td>pre lang=javascript</td>
     <td>
         <pre lang="javascript">
-    { u : 
-        {   email : [string], 
+    { "u" : 
+        {   'email' : "string",
             name : [string], 
             current_password : [alphanumeric] 
             password : [alphanumeric], 
             password_confirmation : [alphanumeric] 
         } 
-    }
-        </pre>
-    </td>
-  </tr>
-  <tr>
-    <td>javascript</td>
-    <td>
-```javascript
-    { u : 
-        {   email : [string], 
-            name : [string], 
-            current_password : [alphanumeric] 
-            password : [alphanumeric], 
-            password_confirmation : [alphanumeric] 
-        } 
-    }
-```   
+    }</pre>
     </td>
   </tr>
 </table>
