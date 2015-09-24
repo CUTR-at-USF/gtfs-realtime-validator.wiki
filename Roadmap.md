@@ -1,4 +1,4 @@
-# Initial Release 
+# Version 1.0 Release
 
 What needs to be done 
 * Change the database structure to support storing errors according to the GTFS-RT and GTFS feed. (Under Progress)
