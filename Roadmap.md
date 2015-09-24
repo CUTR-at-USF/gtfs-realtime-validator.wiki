@@ -4,6 +4,10 @@ What needs to be done
 * Change the database structure to support storing errors according to the GTFS-RT and GTFS feed. (Under Progress)
 * Finalize interface for displaying detailed error information 
 * Add pagination for feeds checked
+* Numbering scheme for errors and warnings
+* Unit tests for the Rules identified
+
+* Once the above is completed, a mechanism to gather rules for the validator will be discussed in the mailing lists 
 
 # Version 2.0
 * Use an ORM tool(Hibernate) for managing the database connectivity
