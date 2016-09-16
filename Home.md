@@ -18,6 +18,11 @@ These feeds are now becoming an industrial standard for real-time transit data.
 ### 1.2 Need for a validator 
 GTFS and GTFS-realtime have become dominant formats for open data in the transit industry. While the GTFS format has a GTFS Feed Validator, no such open-source tool currently exists for GTFS-rt.
 
+<a name="roadmap"/>
+### 1.3 Roadmap
+
+There is a [roadmap](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/Roadmap) for the project.
+
 <a name="overview"/>
 ##2. Technical Overview
 This project would implement a tool that takes a GTFS and GTFS-rt feed as input, and examines the GTFS-rt feed to determine if it properly meets GTFS-rt best practices, both those explicitly listed in the spec and those based on the needs of consuming applications.
@@ -25,3 +30,16 @@ This project would implement a tool that takes a GTFS and GTFS-rt feed as input,
 <a name="sequence"/>
 ### 2.1 Sequence Diagram
 ![GTFS-Realtime Validator sequence diagram](http://i.imgur.com/1YgAf8E.png)
+
+<a name="api"/>
+### 2.2 API
+This project has a [RESTful API](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/RESTful-API) that is used to start and monitor feeds.
+
+<a name="rules"/>
+### 2.3 Rules
+
+This project uses rules to validate feeds:
+
+1. [List of Validation Rules](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/List-of-Validation-Rules)
+1. [Rules and Test Cases](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/Rules-and-Test-Cases)
+
