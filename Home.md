@@ -1,12 +1,14 @@
 Welcome to the gtfs-realtime-validator wiki!
 
 ####Table of Contents
-* [1. Introduction](#intro)  
-* [1.1 What is GTFS-RT](#gtfs-rt) 
-* [1.2 Need for validator](#need)
-* [1.3 Roadmap](#roadmap)
-* [2. Technical Overview](#overview)  
-* [2.1.  Sequence Diagram](#sequence)
+* [1 Introduction](#intro)  
+ * [1.1 What is GTFS-RT](#gtfs-rt) 
+ * [1.2 Need for validator](#need)
+ * [1.3 Roadmap](#roadmap)
+* [2 Technical Overview](#overview)  
+ * [2.1  Sequence Diagram](#sequence)
+ * [2.2  API](#api)
+ * [2.3  Rules](#rules)
 
 <a name="intro"/>
 ##1. Introduction
