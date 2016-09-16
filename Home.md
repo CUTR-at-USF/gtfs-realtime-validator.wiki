@@ -66,4 +66,4 @@ Here are some sample feeds you can use to test the current validation tool:
  * [GTFS](http://gohart.org/google/google_transit.zip)
  * GTFS-rt
    * TripUpdates ([Protocol Buffer](http://api.tampa.onebusaway.org:8088/trip-updates), [Debug plain text](http://api.tampa.onebusaway.org:8088/trip-updates?debug))
-   * VehiclePositions ([Protocol Buffer](http://api.tampa.onebusaway.org:8088/vehicle-positions), [Debug plain text](http://api.tampa.onebusaway.org:8088/vehicle-positions?debug))
+     * VehiclePositions ([Protocol Buffer](http://api.tampa.onebusaway.org:8088/vehicle-positions), [Debug plain text](http://api.tampa.onebusaway.org:8088/vehicle-positions?debug))
