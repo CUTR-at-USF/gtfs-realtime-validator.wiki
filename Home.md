@@ -10,7 +10,9 @@
 
 <a name="intro"/>
 ##1. Introduction
-This application can be used to validate feeds of General Transit Feed Specification Real Time (GTFS-RT)feeds. 
+This application can be used to validate [General Transit Feed Specification Real Time (GTFS-rt)](https://developers.google.com/transit/gtfs-realtime/) feeds.  GTFS-rt is a real-time complement to the original [GTFS format](https://developers.google.com/transit/gtfs/), used to present transit route, schedule, and stop data.  GTFS-rt data changes many times within a minute, while GTFS data only changes a few times a year.
+
+*Please note that this project is still under development and will not fully perform the intended task of monitoring a GTFS-Realtime feed and logging the errors.*
 
 <a name="gtfs-rt"/>
 ### 1.1 What is the GTFS-RT format
