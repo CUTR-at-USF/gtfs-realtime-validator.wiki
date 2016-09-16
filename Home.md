@@ -57,10 +57,13 @@ This project uses rules to validate feeds:
 1. [List of Validation Rules](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/List-of-Validation-Rules)
 1. [Rules and Test Cases](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/Rules-and-Test-Cases)
 
-<a name="sample"/>
+<a name="samples"/>
 ### 2.5 Sample Feeds
 
 Here are some sample feeds you can use to test the current validation tool:
 
-* Hillsborough Area Regional Transit (HART)
- * 
+* **Hillsborough Area Regional Transit (HART)**
+ * [GTFS](http://gohart.org/google/google_transit.zip)
+ * GTFS-rt
+  * TripUpdates ([Protocol Buffer](http://api.tampa.onebusaway.org:8088/trip-updates), [Debug plain text](http://api.tampa.onebusaway.org:8088/trip-updates?debug))
+  * VehiclePositions ([Protocol Buffer](http://api.tampa.onebusaway.org:8088/vehicle-positions), [Debug plain text](http://api.tampa.onebusaway.org:8088/vehicle-positions?debug))
