@@ -1,5 +1,3 @@
-Welcome to the gtfs-realtime-validator wiki!
-
 ####Table of Contents
 * [1 Introduction](#intro)  
  * [1.1 What is GTFS-RT](#gtfs-rt) 
