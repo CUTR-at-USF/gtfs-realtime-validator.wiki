@@ -4,9 +4,11 @@
  * [1.2 Need for validator](#need)
  * [1.3 Roadmap](#roadmap)
 * [2 Technical Overview](#overview)  
- * [2.1  Sequence Diagram](#sequence)
- * [2.2  API](#api)
- * [2.3  Rules](#rules)
+ * [2.1  Building the project](#build)
+ * [2.2  Sequence Diagram](#sequence)
+ * [2.3  API](#api)
+ * [2.4  Rules](#rules)
+ * [2.5  Sample feeds](#samples)
 
 <a name="intro"/>
 ##1. Introduction
@@ -32,21 +34,33 @@ There is a [roadmap](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki
 
 <a name="overview"/>
 ##2. Technical Overview
-This project would implement a tool that takes a GTFS and GTFS-rt feed as input, and examines the GTFS-rt feed to determine if it properly meets GTFS-rt best practices, both those explicitly listed in the spec and those based on the needs of consuming applications.
+This project will implement a tool that takes a GTFS and GTFS-rt feed as input, and examines the GTFS-rt feed to determine if it properly meets GTFS-rt best practices, both those explicitly listed in the spec and those based on the needs of consuming applications.
+
+<a name="build"/>
+### 2.1 Building the project
+
+To build the project, please see the main project [README](https://github.com/CUTR-at-USF/gtfs-realtime-validator).
 
 <a name="sequence"/>
-### 2.1 Sequence Diagram
+### 2.2 Sequence Diagram
 ![GTFS-Realtime Validator sequence diagram](http://i.imgur.com/1YgAf8E.png)
 
 <a name="api"/>
-### 2.2 API
+### 2.3 API
 This project has a [RESTful API](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/RESTful-API) that is used to start and monitor feeds.
 
 <a name="rules"/>
-### 2.3 Rules
+### 2.4 Rules
 
 This project uses rules to validate feeds:
 
 1. [List of Validation Rules](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/List-of-Validation-Rules)
 1. [Rules and Test Cases](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/Rules-and-Test-Cases)
 
+<a name="sample"/>
+### 2.5 Sample Feeds
+
+Here are some sample feeds you can use to test the current validation tool:
+
+* Hillsborough Area Regional Transit (HART)
+ * 
