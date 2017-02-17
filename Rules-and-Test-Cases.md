@@ -1,11 +1,6 @@
-** NOTE - These rules are not yet fully implemented - for implemented rules see https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md.
-
-
 #Introduction
 
-This page lists the rules that are to be tested in the GTFS-Realtime Validator.
-
-###Sources for the rules
+*NOTE - These rules are not yet fully implemented - for implemented rules see the [Rules Implemented](https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md) page.*
 
 The initial set of rules for this project were taken from the [summer of code project ideas page](https://github.com/opentripplanner/OpenTripPlanner/wiki/2015-Google-Summer-of-Code-Ideas).  
 See the [GTFS-realtime mailing list ](https://groups.google.com/forum/#!topic/gtfs-realtime/GVZL77KvfXg) for an extensive discussion.
