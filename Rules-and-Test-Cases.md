@@ -1,3 +1,6 @@
+** NOTE - These rules are not yet fully implemented - for implemented rules see https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md.
+
+
 #Introduction
 
 This page lists the rules that are to be tested in the GTFS-Realtime Validator.
