@@ -1,7 +1,6 @@
 # Milestone 1.0 - Initial Release
 
 What needs to be done 
-* Change the database structure to support storing errors according to the GTFS-RT and GTFS feed. (Under Progress)
 * Finalize interface for displaying detailed error information 
 * Add pagination for feeds checked
 * Numbering scheme for errors and warnings
