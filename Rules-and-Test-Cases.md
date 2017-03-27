@@ -54,9 +54,11 @@ These rules are listed with the following information
 ### Warning/Error can be identified by observing a single entity
 
 <a name="w001"/>
+
 #### ID: w001
 
 **Description:**  
+
 Timestamps should be populated for all elements
 
 **Test Cases**
@@ -77,13 +79,15 @@ Return an error object with the iteration, error count and with the correct erro
 ```
 
 2. Positive Test Case  
+
 ***Input(s) provided***  
 GTFS-RT Feed with time-stamps on all entities  
 ***Expected Output***  
 Empty error object returned  
 
 <a name="e001"/>
-####ID: e001
+
+#### ID: e001
 
 **Description:**  
 All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC)
@@ -113,9 +117,11 @@ Empty error object returned
 
 _All units and ranges for all fields such as speed, latitude/longitude, bearing, etc. should be validated._
 
-####ONLY Requires checking entities of a specific type
+#### ONLY Requires checking entities of a specific type
+
 <a name="w002"/>
-####ID: w002
+
+#### ID: w002
 
 **Description:**  
 `vehicle_id` should be populated in `trip_update`
@@ -138,10 +144,11 @@ Empty error object returned
 
 ***
 
-###REQUIRES going through all entitites in the feed
+### REQUIRES going through all entities in the feed
 
 <a name="e002"/>
-####ID: e002
+
+#### ID: e002
 
 **Description:**  
 stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message. 
@@ -172,10 +179,11 @@ Empty error object returned
 
 ***
 
-###REQUIRES checking if two entity types exist and if so match the corrosponding values in the entities 
+### REQUIRES checking if two entity types exist and if so match the corrosponding values in the entities 
 
 <a name="e002"/>
-####ID: e002
+
+#### ID: e002
 
 **Description:**  
 stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message. 
@@ -197,7 +205,8 @@ Return an error object with the iteration, error count and with the correct erro
 Empty error object returned  
 
 <a name="w003"/>
-####ID: w003
+
+#### ID: w003
 
 **Description:**  
 If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds. 
@@ -232,10 +241,11 @@ Empty error object returned
 
 ***
 
-###REQUIRES checking values in an GTFS and a GTFS-rt feed  
+### REQUIRES checking values in an GTFS and a GTFS-rt feed  
 
 <a name="e003"/>
-####ID: e003
+
+#### ID: e003
 
 **Description:**  
 All trip_ids provided in the GTFS-rt feed must appear in the GTFS data  
@@ -265,7 +275,8 @@ Return an error object with the iteration, error count and with the correct erro
 Empty error object returned  
 
 <a name="e004"/>
-####ID: e004
+
+#### ID: e004
 
 **Description:**  
 All route_ids provided in the GTFS-rt feed must appear in the GTFS data 
@@ -288,10 +299,11 @@ Empty error object returned
 
 ***
 
-####REQUIRES checking values in an entity and if condition is met match with a GTFS feed  
+#### REQUIRES checking values in an entity and if condition is met match with a GTFS feed  
 
 <a name="e005"/>
-####ID: e005
+
+#### ID: e005
 
 **Description:**  
 If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints)  
@@ -318,10 +330,11 @@ Correctly formated GTFS-RT Feed with only times in stop_time_event Without corro
 ***Expected Output***  
 Empty error object returned  
 
-####REQUIRES checking GTFS feeds field(s) IF a condition in the GTFS feed is met  
+#### REQUIRES checking GTFS feeds field(s) IF a condition in the GTFS feed is met  
 
 <a name="e006"/>
-####ID: e006
+
+#### ID: e006
 
 **Description:**  
 Frequency-based `trip_updates` must contain `trip_id` and `start_time`  
