@@ -47,10 +47,12 @@ This project will implement a tool that takes a GTFS and GTFS-rt feed as input, 
 To build the project, please see the main project [README](https://github.com/CUTR-at-USF/gtfs-realtime-validator).
 
 <a name="sequence"/>
+
 ### 2.2 Sequence Diagram
 ![GTFS-Realtime Validator sequence diagram](http://i.imgur.com/1YgAf8E.png)
 
 <a name="api"/>
+
 ### 2.3 API
 This project has a [RESTful API](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/RESTful-API) that is used to start and monitor feeds.
 
