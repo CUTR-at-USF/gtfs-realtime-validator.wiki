@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 *NOTE - These rules are not yet fully implemented - for implemented rules see the [Rules Implemented](https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md) page.*
 
@@ -6,7 +6,8 @@ The initial set of rules for this project were taken from the [summer of code pr
 See the [GTFS-realtime mailing list ](https://groups.google.com/forum/#!topic/gtfs-realtime/GVZL77KvfXg) for an extensive discussion.
 Feel free to send any additional rules that should be added to the GTFS-RT mailing list. 
 
-###Table of Warnings
+### Table of Warnings
+
 | Warning ID  | Warning Description       |
 |-------------|---------------------------|
 |[w001](#w001)|Timestamps should be populated for all elements|
@@ -14,7 +15,8 @@ Feel free to send any additional rules that should be added to the GTFS-RT maili
 |[w003](#w003)|If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds|
 |[w004](#w004)||
 
-###Table of Errors
+### Table of Errors
+
 | Error ID    | Error Description         |
 |-------------|---------------------------|
 |[e001](#e001)|All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC)|
