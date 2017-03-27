@@ -69,6 +69,7 @@ Following list is arranged according to the specifications at the reference page
 </ul>
 
 <a name="FeedMessage"/>
+
 ## Feed Message
 
 Each message in the stream is obtained as a response to an appropriate HTTP GET request. A real-time feed is always defined with relation to an existing GTFS feed. All the entity ids are resolved with respect to the GTFS feed.
@@ -83,6 +84,7 @@ Contains following fields
 ***
 
 <a name="FeedHeader"/>
+
 ### Feed Header
 Metadata about a feed, included in feed messages.
 
