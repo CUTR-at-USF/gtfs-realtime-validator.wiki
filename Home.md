@@ -1,14 +1,14 @@
 #### Table of Contents
 * [1 Introduction](#intro)  
- * [1.1 What is GTFS-RT](#gtfs-rt) 
- * [1.2 Need for validator](#need)
- * [1.3 Roadmap](#roadmap)
+  * [1.1 What is GTFS-RT](#gtfs-rt) 
+  * [1.2 Need for validator](#need)
+  * [1.3 Roadmap](#roadmap)
 * [2 Technical Overview](#overview)  
- * [2.1  Building the project](#build)
- * [2.2  Sequence Diagram](#sequence)
- * [2.3  API](#api)
- * [2.4  Rules](#rules)
- * [2.5  Sample feeds](#samples)
+  * [2.1  Building the project](#build)
+  * [2.2  Sequence Diagram](#sequence)
+  * [2.3  API](#api)
+  * [2.4  Rules](#rules)
+  * [2.5  Sample feeds](#samples)
 
 <a name="intro"/>
 
