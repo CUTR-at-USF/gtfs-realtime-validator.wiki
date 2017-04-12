@@ -2,7 +2,6 @@
 * [1 Introduction](#intro)  
   * [1.1 What is GTFS-RT](#gtfs-rt) 
   * [1.2 Need for validator](#need)
-  * [1.3 Roadmap](#roadmap)
 * [2 Technical Overview](#overview)  
   * [2.1  Building the project](#build)
   * [2.2  Sequence Diagram](#sequence)
@@ -31,10 +30,6 @@ These feeds are now becoming an industrial standard for real-time transit data.
 GTFS and GTFS-realtime have become dominant formats for open data in the transit industry. While the GTFS format has a GTFS Feed Validator, no such open-source tool currently exists for GTFS-rt.
 
 <a name="roadmap"/>
-
-### 1.3 Roadmap
-
-There is a [roadmap](https://github.com/CUTR-at-USF/gtfs-realtime-validator/wiki/Roadmap) for the project.
 
 <a name="overview"/>
 
