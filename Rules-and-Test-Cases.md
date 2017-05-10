@@ -1,53 +1,6 @@
 # Introduction
 
-*NOTE - These rules are not yet fully implemented - for implemented rules see the [Rules Implemented](https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md) page.*
-
-The initial set of rules for this project were taken from the [summer of code project ideas page](https://github.com/opentripplanner/OpenTripPlanner/wiki/2015-Google-Summer-of-Code-Ideas).  
-See the [GTFS-realtime mailing list ](https://groups.google.com/forum/#!topic/gtfs-realtime/GVZL77KvfXg) for an extensive discussion.
-Feel free to send any additional rules that should be added to the GTFS-RT mailing list. 
-
-### Table of Warnings
-
-| Warning ID  | Warning Description       |
-|-------------|---------------------------|
-|[w001](#w001)|Timestamps should be populated for all elements|
-|[w002](#w002)|vehicle_id should be populated in trip_update|
-|[w003](#w003)|If both vehicle positions and trip updates are provided, VehicleDescriptor or TripDescriptor values should match between the two feeds|
-|[w004](#w004)||
-
-### Table of Errors
-
-| Error ID    | Error Description         |
-|-------------|---------------------------|
-|[e001](#e001)|All timestamps must be in POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC)|
-|[e002](#e002)|stop_time_updates for a given trip_id must be sorted by increasing stop_sequence (this should always be enforced whether or not the feed contains the stop_sequence field). A TripUpdate can have multiple stop_time_updates (e.g., one prediction per stop) - so, this shouldn't be monitored across multiple feed messages, just in a single message.|
-|[e003](#e003)|All trip_ids provided in the GTFS-rt feed must appear in the GTFS data|
-|[e004](#e004)|All route_ids provided in the GTFS-rt feed must appear in the GTFS data|
-|[e005](#e005)|If only delay is provided in a stop_time_event (and not a time), then the GTFS stop_times.txt must contain arrival_times and/or departure_times for all stops referenced in the GTFS-rt feed (i.e., not just timepoints)|
-|[e006](#e006)|Frequency-based trip_updates must contain trip_id and start_time|
-|[e007](#e007)|If more than more trip_update has the same vehicle_id, then all trips must belong to the same block, and the arrival predictions for each trip must match the sequential order for the trips in the block.  For example, if we have trip_ids 1, 2, and 3 that all belong to the same block, and the vehicle trips trip 1, then trip 2, and then trip 3, the arrival predictions should increase chronologically for trips 1, 2, and 3.  For example, trip 3 predictions shouldn't be earlier than trip 2 predictions.|
-|[e008](#e008)|If a GTFS block (defined by block_id in trips.txt) contains multiple references to the same stopId (i.e., the bus visits the same stopId more than once in the same block), but in different trips, then in the GTFS-rt data the tripId for each TripUpdate.TripDescriptor must be provided.  In this case, the bus wouldn't visit the same stopId more than once in the same trip.|
-|[e009](#e009)|If a GTFS trip contains multiple references to the same stopId (i.e., the bus visits the same stopId more than once in the SAME trip), then in the GTFS-rt data the stop_sequence for each TripUpdate.StopTimeUpdate must be provided.|
-
-***
-
-The rules have been categorized according to the feeds that need to be checked in order to to identify the problem. They are as follows, 
-
-1. Warning/Error can be identified by observing a single entity
- 1. Only need to observe a single type of entity
-2. Warning/Error can be identified by going through all the entities in a feed instance
-3. Warning/Error can be identified by matching entities in two feeds
-4. Warning/Error can be identified by observing a GTFS-Realtime Feed and the associated GTFS Feed
- 1. If a condition in the GTFS-Realtime Feed is met compare values with associated GTFS file
- 2. If a condition in the GTFS Feed is met compare values with associated GTFS-Realtime feed
-
-These rules are listed with the following information 
-* **Error/Warning ID**
-* **Description**
-* **Test Cases**
- * ***Input(s) provided***
- * ***Expected Output***
- * ***Error format(optional)***
+## NOTE - This page is deprecated - for implemented rules see the [Rules Implemented](https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md) page.
 
 ***
 
