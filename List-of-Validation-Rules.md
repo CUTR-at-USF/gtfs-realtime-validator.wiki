@@ -1,3 +1,6 @@
+## NOTE - This page is deprecated - for implemented rules see the [Rules Implemented](https://github.com/CUTR-at-USF/gtfs-realtime-validator/blob/master/Rules_Implemented.md) page.
+
+
 Following list is arranged according to the specifications at the reference page:   
 [https://developers.google.com/transit/gtfs-realtime/reference](https://developers.google.com/transit/gtfs-realtime/reference). 
 
